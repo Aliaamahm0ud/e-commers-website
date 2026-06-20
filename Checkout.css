@@ -1,0 +1,57 @@
+import { createContext, useContext, useState, useEffect } from 'react'
+
+const OrdersContext = createContext(null)
+const STORAGE_KEY = 'lunara_orders'
+
+function loadInitialOrders() {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : []
+  } catch {
+    return []
+  }
+}
+
+function generateOrderId() {
+  const stamp = Date.now().toString(36).toUpperCase().slice(-6)
+  return `LN-${stamp}`
+}
+
+export function OrdersProvider({ children }) {
+  const [orders, setOrders] = useState(loadInitialOrders)
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
+    } catch {
+      // storage unavailable — fail silently
+    }
+  }, [orders])
+
+  const placeOrder = ({ items, subtotal, shipping, total, customer }) => {
+    const order = {
+      id: generateOrderId(),
+      date: new Date().toISOString(),
+      status: 'Processing',
+      items,
+      subtotal,
+      shipping,
+      total,
+      customer,
+    }
+    setOrders((prev) => [order, ...prev])
+    return order
+  }
+
+  return (
+    <OrdersContext.Provider value={{ orders, placeOrder }}>
+      {children}
+    </OrdersContext.Provider>
+  )
+}
+
+export function useOrders() {
+  const ctx = useContext(OrdersContext)
+  if (!ctx) throw new Error('useOrders must be used within an OrdersProvider')
+  return ctx
+}

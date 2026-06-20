@@ -1,0 +1,61 @@
+import { Link } from 'react-router-dom'
+import { useOrders } from '../context/OrdersContext.jsx'
+import './MyOrders.css'
+
+export default function MyOrders() {
+  const { orders } = useOrders()
+
+  if (orders.length === 0) {
+    return (
+      <div className="container orders-empty">
+        <h1>My Orders</h1>
+        <p>You haven't placed any orders yet this session.</p>
+        <Link to="/shop" className="btn">Start shopping</Link>
+      </div>
+    )
+  }
+
+  return (
+    <div className="container orders-page">
+      <h1>My Orders</h1>
+      <p className="orders-sub">Orders placed during this browser session.</p>
+
+      <ul className="orders-list">
+        {orders.map((order) => (
+          <li key={order.id} className="order-card">
+            <div className="order-card-header">
+              <div>
+                <p className="order-id">{order.id}</p>
+                <p className="order-date">
+                  {new Date(order.date).toLocaleDateString(undefined, {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </p>
+              </div>
+              <span className="order-status">{order.status}</span>
+            </div>
+
+            <ul className="order-card-items">
+              {order.items.map((item) => (
+                <li key={`${item.id}-${item.size}`} className="order-item">
+                  <img src={item.image} alt="" />
+                  <div>
+                    <p>{item.name}</p>
+                    <p className="order-item-meta">{item.color} · {item.size} · Qty {item.quantity}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="order-card-footer">
+              <span>Total</span>
+              <span className="order-total">${order.total.toFixed(2)}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

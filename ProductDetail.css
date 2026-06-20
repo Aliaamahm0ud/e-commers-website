@@ -1,0 +1,73 @@
+import { Link } from 'react-router-dom'
+import { products, categories } from '../data/products.js'
+import ProductCard from '../components/ProductCard.jsx'
+import './Home.css'
+
+export default function Home() {
+  const newArrivals = products.filter((p) => p.isNew).slice(0, 4)
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=80"
+            alt="A model wearing a camel wool coat over a knit, standing against a plain backdrop"
+          />
+        </div>
+        <div className="hero-copy">
+          <p className="eyebrow">Autumn Collection — 02</p>
+          <h1>
+            Clothes that<br />earn their keep
+          </h1>
+          <p className="hero-sub">
+            Considered fabrics, repeatable shapes, nothing seasonal for the sake of it.
+            Forty pieces, each one meant to be worn for years rather than one quarter.
+          </p>
+          <Link to="/shop" className="btn">Shop the collection</Link>
+        </div>
+      </section>
+
+      <section className="category-strip container">
+        <div className="section-heading">
+          <p className="eyebrow">Shop by category</p>
+          <h2>Find your shape</h2>
+        </div>
+        <div className="category-grid">
+          {categories.map((cat) => (
+            <Link to={`/shop/${cat.id}`} key={cat.id} className="category-tile">
+              <span>{cat.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="new-arrivals container">
+        <div className="section-heading">
+          <p className="eyebrow">Just landed</p>
+          <h2>New arrivals</h2>
+        </div>
+        <div className="product-grid">
+          {newArrivals.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+        <div className="section-cta">
+          <Link to="/shop" className="btn-outline">View all products</Link>
+        </div>
+      </section>
+
+      <section className="brand-note">
+        <div className="container brand-note-inner">
+          <p className="eyebrow">Our approach</p>
+          <h2>Fewer, better things</h2>
+          <p>
+            We release two collections a year instead of fifty-two. Every fabric is chosen for how
+            it wears in, not just how it photographs on day one. It costs more to work this way.
+            We think it's worth it.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,207 @@
+// Mock product catalog. Replace with API calls to a real backend/CMS.
+
+export const categories = [
+  { id: 'outerwear', label: 'Outerwear' },
+  { id: 'dresses', label: 'Dresses' },
+  { id: 'knitwear', label: 'Knitwear' },
+  { id: 'tailoring', label: 'Tailoring' },
+  { id: 'accessories', label: 'Accessories' },
+]
+
+export const products = [
+  {
+    id: 'p01',
+    name: 'Wool Wrap Coat',
+    category: 'outerwear',
+    price: 248,
+    color: 'Camel',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1000&q=80',
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000&q=80',
+    ],
+    description: 'A double-faced wool coat with a self-tie belt and dropped shoulder. Cut long, worn open.',
+    isNew: true,
+    fabric: '100% virgin wool',
+  },
+  {
+    id: 'p02',
+    name: 'Bias Slip Dress',
+    category: 'dresses',
+    price: 165,
+    color: 'Ivory',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1000&q=80',
+      'https://images.unsplash.com/photo-1571513800374-df1bbe650e56?w=1000&q=80',
+    ],
+    description: 'Cut on the bias from washed silk, this slip falls close to the body and pools slightly at the hem.',
+    isNew: false,
+    fabric: '100% silk',
+  },
+  {
+    id: 'p03',
+    name: 'Ribbed Merino Sweater',
+    category: 'knitwear',
+    price: 98,
+    color: 'Moss',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1000&q=80',
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000&q=80',
+    ],
+    description: 'Fine-gauge merino in a fitted rib, with a crew neck and dropped shoulder seam.',
+    isNew: false,
+    fabric: '100% merino wool',
+  },
+  {
+    id: 'p04',
+    name: 'Tapered Wool Trouser',
+    category: 'tailoring',
+    price: 132,
+    color: 'Charcoal',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1000&q=80',
+      'https://images.unsplash.com/photo-1551854838-212c50b4c184?w=1000&q=80',
+    ],
+    description: 'High-rise trouser with a clean tapered leg and welt back pockets. Sits at the natural waist.',
+    isNew: true,
+    fabric: '98% wool, 2% elastane',
+  },
+  {
+    id: 'p05',
+    name: 'Structured Leather Belt',
+    category: 'accessories',
+    price: 64,
+    color: 'Black',
+    sizes: ['S/M', 'L/XL'],
+    image: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=1000&q=80',
+    ],
+    description: 'Vegetable-tanned leather belt with a matte brass buckle. Ages with wear.',
+    isNew: false,
+    fabric: 'Full-grain leather',
+  },
+  {
+    id: 'p06',
+    name: 'Oversized Trench',
+    category: 'outerwear',
+    price: 284,
+    color: 'Stone',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1000&q=80',
+      'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=1000&q=80',
+    ],
+    description: 'A relaxed trench in cotton gabardine with a storm flap and removable belt.',
+    isNew: true,
+    fabric: '100% cotton gabardine',
+  },
+  {
+    id: 'p07',
+    name: 'Column Midi Dress',
+    category: 'dresses',
+    price: 178,
+    color: 'Black',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=1000&q=80',
+    ],
+    description: 'A fluid column dress with a square neckline and adjustable straps. Falls straight to the mid-calf.',
+    isNew: false,
+    fabric: '100% viscose crepe',
+  },
+  {
+    id: 'p08',
+    name: 'Cable Knit Cardigan',
+    category: 'knitwear',
+    price: 142,
+    color: 'Cream',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    image: 'https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=1000&q=80',
+    ],
+    description: 'Hand-finished cable knit cardigan with horn buttons and patch pockets.',
+    isNew: false,
+    fabric: '80% wool, 20% cashmere',
+  },
+  {
+    id: 'p09',
+    name: 'Single-Breasted Blazer',
+    category: 'tailoring',
+    price: 215,
+    color: 'Navy',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000&q=80',
+    ],
+    description: 'Sharply tailored blazer with a single button closure and natural shoulder line.',
+    isNew: true,
+    fabric: '100% wool',
+  },
+  {
+    id: 'p10',
+    name: 'Knotted Silk Scarf',
+    category: 'accessories',
+    price: 52,
+    color: 'Terracotta',
+    sizes: ['One Size'],
+    image: 'https://images.unsplash.com/photo-1601762603339-fd61e28b698a?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1601762603339-fd61e28b698a?w=1000&q=80',
+    ],
+    description: 'Hand-rolled silk twill scarf in a small abstract print.',
+    isNew: false,
+    fabric: '100% silk twill',
+  },
+  {
+    id: 'p11',
+    name: 'Quilted Liner Jacket',
+    category: 'outerwear',
+    price: 196,
+    color: 'Olive',
+    sizes: ['XS', 'S', 'M', 'L'],
+    image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1000&q=80',
+    ],
+    description: 'Lightweight quilted jacket designed to layer under outerwear or stand alone.',
+    isNew: false,
+    fabric: '100% recycled polyester fill',
+  },
+  {
+    id: 'p12',
+    name: 'Wide-Leg Linen Trouser',
+    category: 'tailoring',
+    price: 118,
+    color: 'Sand',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1000&q=80',
+    ],
+    description: 'A breathable linen trouser with a fluid wide leg and concealed waistband.',
+    isNew: false,
+    fabric: '100% linen',
+  },
+]
+
+export function getProductById(id) {
+  return products.find((p) => p.id === id)
+}
+
+export function getRelatedProducts(product, limit = 4) {
+  return products
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, limit)
+}

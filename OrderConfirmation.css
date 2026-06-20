@@ -1,0 +1,223 @@
+import { useState } from 'react'
+import { useNavigate, Link, Navigate } from 'react-router-dom'
+import { useCart } from '../context/CartContext.jsx'
+import { useOrders } from '../context/OrdersContext.jsx'
+import './Checkout.css'
+
+const FREE_SHIPPING_THRESHOLD = 150
+const SHIPPING_COST = 12
+
+const initialForm = {
+  email: '',
+  firstName: '',
+  lastName: '',
+  address: '',
+  city: '',
+  postalCode: '',
+  country: 'Egypt',
+  cardNumber: '',
+  cardExpiry: '',
+  cardCvc: '',
+}
+
+function validate(form) {
+  const errors = {}
+  if (!form.email.trim()) errors.email = 'Email is required'
+  else if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = 'Enter a valid email'
+
+  if (!form.firstName.trim()) errors.firstName = 'First name is required'
+  if (!form.lastName.trim()) errors.lastName = 'Last name is required'
+  if (!form.address.trim()) errors.address = 'Address is required'
+  if (!form.city.trim()) errors.city = 'City is required'
+  if (!form.postalCode.trim()) errors.postalCode = 'Postal code is required'
+
+  if (!form.cardNumber.trim()) errors.cardNumber = 'Card number is required'
+  else if (!/^\d{13,19}$/.test(form.cardNumber.replace(/\s/g, ''))) {
+    errors.cardNumber = 'Enter a valid card number'
+  }
+
+  if (!form.cardExpiry.trim()) errors.cardExpiry = 'Expiry is required'
+  else if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(form.cardExpiry.trim())) {
+    errors.cardExpiry = 'Use MM/YY format'
+  }
+
+  if (!form.cardCvc.trim()) errors.cardCvc = 'CVC is required'
+  else if (!/^\d{3,4}$/.test(form.cardCvc.trim())) errors.cardCvc = 'Enter a valid CVC'
+
+  return errors
+}
+
+export default function Checkout() {
+  const { items, subtotal, clearCart } = useCart()
+  const { placeOrder } = useOrders()
+  const navigate = useNavigate()
+
+  const [form, setForm] = useState(initialForm)
+  const [errors, setErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false)
+
+  if (items.length === 0) {
+    return <Navigate to="/cart" replace />
+  }
+
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST
+  const total = subtotal + shipping
+
+  const handleChange = (field) => (e) => {
+    setForm((f) => ({ ...f, [field]: e.target.value }))
+    if (errors[field]) {
+      setErrors((errs) => {
+        const next = { ...errs }
+        delete next[field]
+        return next
+      })
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const validationErrors = validate(form)
+    setErrors(validationErrors)
+
+    if (Object.keys(validationErrors).length > 0) {
+      const firstErrorField = document.querySelector('[aria-invalid="true"]')
+      firstErrorField?.focus()
+      return
+    }
+
+    setSubmitting(true)
+    // Simulate a brief processing delay, as a real payment gateway would have.
+    setTimeout(() => {
+      const order = placeOrder({
+        items,
+        subtotal,
+        shipping,
+        total,
+        customer: {
+          name: `${form.firstName} ${form.lastName}`,
+          email: form.email,
+          address: form.address,
+          city: form.city,
+          postalCode: form.postalCode,
+          country: form.country,
+        },
+      })
+      clearCart()
+      navigate(`/order-confirmation/${order.id}`)
+    }, 700)
+  }
+
+  return (
+    <div className="container checkout-page">
+      <h1>Checkout</h1>
+
+      <div className="checkout-layout">
+        <form className="checkout-form" onSubmit={handleSubmit} noValidate>
+          <fieldset>
+            <legend>Contact</legend>
+            <Field
+              label="Email"
+              id="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange('email')}
+              error={errors.email}
+            />
+          </fieldset>
+
+          <fieldset>
+            <legend>Shipping address</legend>
+            <div className="field-row">
+              <Field label="First name" id="firstName" value={form.firstName} onChange={handleChange('firstName')} error={errors.firstName} />
+              <Field label="Last name" id="lastName" value={form.lastName} onChange={handleChange('lastName')} error={errors.lastName} />
+            </div>
+            <Field label="Address" id="address" value={form.address} onChange={handleChange('address')} error={errors.address} />
+            <div className="field-row">
+              <Field label="City" id="city" value={form.city} onChange={handleChange('city')} error={errors.city} />
+              <Field label="Postal code" id="postalCode" value={form.postalCode} onChange={handleChange('postalCode')} error={errors.postalCode} />
+            </div>
+            <div className="field">
+              <label htmlFor="country">Country</label>
+              <select id="country" value={form.country} onChange={handleChange('country')}>
+                <option>Egypt</option>
+                <option>United Arab Emirates</option>
+                <option>Saudi Arabia</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Payment</legend>
+            <p className="payment-note">This is a demo store — no real payment is processed.</p>
+            <Field
+              label="Card number"
+              id="cardNumber"
+              value={form.cardNumber}
+              onChange={handleChange('cardNumber')}
+              error={errors.cardNumber}
+              placeholder="4242 4242 4242 4242"
+              inputMode="numeric"
+            />
+            <div className="field-row">
+              <Field label="Expiry (MM/YY)" id="cardExpiry" value={form.cardExpiry} onChange={handleChange('cardExpiry')} error={errors.cardExpiry} placeholder="08/27" />
+              <Field label="CVC" id="cardCvc" value={form.cardCvc} onChange={handleChange('cardCvc')} error={errors.cardCvc} placeholder="123" inputMode="numeric" />
+            </div>
+          </fieldset>
+
+          <button type="submit" className="btn btn-block" disabled={submitting}>
+            {submitting ? 'Placing order…' : `Place order — $${total.toFixed(2)}`}
+          </button>
+        </form>
+
+        <aside className="checkout-summary">
+          <h2>Order Summary</h2>
+          <ul className="checkout-items">
+            {items.map((item) => (
+              <li key={`${item.id}-${item.size}`} className="checkout-item">
+                <div className="checkout-item-image">
+                  <img src={item.image} alt="" />
+                  <span className="checkout-item-qty">{item.quantity}</span>
+                </div>
+                <div className="checkout-item-info">
+                  <p>{item.name}</p>
+                  <p className="checkout-item-meta">{item.color} · {item.size}</p>
+                </div>
+                <p className="checkout-item-price">${(item.price * item.quantity).toFixed(2)}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="summary-row">
+            <span>Subtotal</span>
+            <span>${subtotal.toFixed(2)}</span>
+          </div>
+          <div className="summary-row">
+            <span>Shipping</span>
+            <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+          </div>
+          <div className="summary-row summary-total">
+            <span>Total</span>
+            <span>${total.toFixed(2)}</span>
+          </div>
+          <Link to="/cart" className="back-to-cart-link">Edit bag</Link>
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+function Field({ label, id, error, ...props }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        {...props}
+      />
+      {error && <span id={`${id}-error`} className="field-error">{error}</span>}
+    </div>
+  )
+}
